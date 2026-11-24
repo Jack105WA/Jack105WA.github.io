@@ -50,17 +50,24 @@ import {
     }
 
     function isAllowedLink(value) {
-        if (!value) return true;
+        return getSafeLinkHref(value) !== null;
+    }
+
+    function getSafeLinkHref(value) {
+        if (!value) return null;
 
         if (value.startsWith("/") && !value.startsWith("//")) {
-            return true;
+            return value;
         }
 
         try {
             const url = new URL(value);
-            return url.protocol === "https:" || url.protocol === "http:";
+            if (url.protocol === "https:" || url.protocol === "http:") {
+                return url.href;
+            }
+            return null;
         } catch {
-            return false;
+            return null;
         }
     }
 
@@ -75,10 +82,11 @@ import {
 
         const link = elements.link.value.trim();
         const linkText = elements.linkText.value.trim();
+        const safeHref = getSafeLinkHref(link);
 
-        if (link && linkText && isAllowedLink(link)) {
+        if (safeHref && linkText) {
             const anchor = document.createElement("a");
-            anchor.href = link;
+            anchor.href = safeHref;
             anchor.textContent = linkText;
             elements.preview.appendChild(anchor);
         }
