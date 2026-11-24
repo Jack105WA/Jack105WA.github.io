@@ -132,7 +132,7 @@ jobs:
           python3 <<'PY'
           from pathlib import Path
 
-          tag = '    <script src="/assets/js/recaptcha.js?v=2" defer></script>'
+          tag = '    <script src="/assets/js/recaptcha.js?v=3" defer></script>'
           for page in Path("Website").rglob("*.html"):
               content = page.read_text(encoding="utf-8")
               if "/assets/js/recaptcha.js" in content:
