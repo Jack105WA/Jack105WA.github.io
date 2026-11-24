@@ -56,16 +56,22 @@ import {
     function getSafeLinkHref(value) {
         if (!value) return null;
 
-        if (value.startsWith("/") && !value.startsWith("//")) {
-            return value;
-        }
+        const trimmed = value.trim();
 
         try {
-            const url = new URL(value);
-            if (url.protocol === "https:" || url.protocol === "http:") {
-                return url.href;
+            const url = trimmed.startsWith("/") && !trimmed.startsWith("//")
+                ? new URL(trimmed, window.location.origin)
+                : new URL(trimmed);
+
+            if (url.protocol !== "https:" && url.protocol !== "http:") {
+                return null;
             }
-            return null;
+
+            if (url.origin !== window.location.origin) {
+                return null;
+            }
+
+            return url.href;
         } catch {
             return null;
         }
