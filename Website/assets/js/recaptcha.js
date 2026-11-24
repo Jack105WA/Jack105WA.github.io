@@ -8,6 +8,44 @@
     const SESSION_KEY = "jack105wa:recaptcha:verified";
     const SESSION_TTL = 10 * 60 * 1000;
 
+    // Google permits hiding the floating badge when equivalent reCAPTCHA
+    // branding and links remain visible on the page.
+    function installRecaptchaBranding() {
+        if (document.getElementById("recaptcha-branding")) return;
+
+        const style = document.createElement("style");
+        style.textContent = `
+            .grecaptcha-badge {
+                visibility: hidden !important;
+                opacity: 0 !important;
+                pointer-events: none !important;
+            }
+            #recaptcha-branding {
+                position: fixed;
+                left: 10px;
+                bottom: 8px;
+                z-index: 1000;
+                padding: 5px 8px;
+                border-radius: 5px;
+                background: rgba(0, 0, 0, .68);
+                color: #fff;
+                font: 11px/1.4 Arial, sans-serif;
+            }
+            #recaptcha-branding a {
+                color: #fff;
+                text-decoration: underline;
+            }
+        `;
+        const branding = document.createElement("div");
+        branding.id = "recaptcha-branding";
+        branding.innerHTML =
+            'This site is protected by reCAPTCHA. ' +
+            '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a> · ' +
+            '<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms</a>';
+        document.head.appendChild(style);
+        document.body.appendChild(branding);
+    }
+
     function hasRecentVerification() {
         try {
             const timestamp = Number(sessionStorage.getItem(SESSION_KEY));
@@ -89,6 +127,7 @@
     }
 
     async function verifyVisit() {
+        installRecaptchaBranding();
         if (hasRecentVerification()) return;
 
         try {
@@ -101,7 +140,9 @@
 
             const response = await fetch(VERIFY_ENDPOINT, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                // text/plain is a CORS-safelisted content type, so the browser
+                // does not send an OPTIONS preflight request.
+                headers: { "Content-Type": "text/plain;charset=UTF-8" },
                 body: JSON.stringify({ token })
             });
 
