@@ -21,8 +21,19 @@ exports.verifyRecaptcha = onRequest(
             return res.status(405).json({ success: false, error: "method_not_allowed" });
         }
 
-        const token = req.body && typeof req.body.token === "string"
-            ? req.body.token
+        let requestBody = req.body;
+
+        // The frontend sends text/plain to avoid an unnecessary CORS preflight.
+        if (typeof requestBody === "string") {
+            try {
+                requestBody = JSON.parse(requestBody);
+            } catch {
+                requestBody = null;
+            }
+        }
+
+        const token = requestBody && typeof requestBody.token === "string"
+            ? requestBody.token
             : "";
 
         if (!token || token.length > 4096) {
