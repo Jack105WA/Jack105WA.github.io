@@ -26,11 +26,10 @@
             ".sidebar-stats, .admin-card[aria-label='Website statistics']"
         );
 
-        if (stats && stats.parentNode) {
-            stats.parentNode.insertBefore(branding, stats);
+        if (stats) {
+            // Keep attribution directly above the divider and Website Stats heading.
+            stats.insertBefore(branding, stats.firstChild);
         } else {
-            // Pages without a statistics panel still display the required
-            // attribution rather than silently hiding Google's branding.
             document.body.appendChild(branding);
             branding.classList.add("recaptcha-branding-fallback");
         }
