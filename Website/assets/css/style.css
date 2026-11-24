@@ -256,8 +256,9 @@ button:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 2px 5px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+    gap: 3px;
     width: 100%;
     box-sizing: border-box;
     margin: 0 0 12px;
@@ -265,7 +266,7 @@ button:focus-visible {
     border-bottom: 2px solid rgba(0, 0, 0, 0.25);
     color: var(--soft-white, #fff);
     font-family: Arial, sans-serif;
-    font-size: 9px;
+    font-size: 7px;
     font-weight: 400;
     line-height: 1.35;
     text-align: center;
@@ -301,7 +302,7 @@ button:focus-visible {
     .sidebar-stats > .recaptcha-branding {
         margin-bottom: 9px;
         padding-bottom: 8px;
-        font-size: 8px;
+        font-size: 6px;
         line-height: 1.3;
     }
 
