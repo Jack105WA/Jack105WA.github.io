@@ -127,22 +127,13 @@ jobs:
               file.write("\n")
           PY
 
-      - name: Inject site-wide invisible reCAPTCHA
-        run: |
-          python3 <<'PY'
-          from pathlib import Path
-
-          tag = '    <script src="/assets/js/recaptcha.js?v=3" defer></script>'
-          for page in Path("Website").rglob("*.html"):
-              content = page.read_text(encoding="utf-8")
-              if "/assets/js/recaptcha.js" in content:
-                  continue
-              if "</head>" not in content.lower():
-                  continue
-              index = content.lower().find("</head>")
-              content = content[:index] + tag + "\n" + content[index:]
-              page.write_text(content, encoding="utf-8")
-          PY
+      - name: Cache Python package downloads
+        uses: actions/cache@v5.1.0
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
