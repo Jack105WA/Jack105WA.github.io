@@ -140,7 +140,7 @@ jobs:
               if "</head>" not in content.lower():
                   continue
               index = content.lower().find("</head>")
-              content = content[:index] + tag + "\\n" + content[index:]
+              content = content[:index] + tag + "\n" + content[index:]
               page.write_text(content, encoding="utf-8")
           PY
 
