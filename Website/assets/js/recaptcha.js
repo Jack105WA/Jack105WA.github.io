@@ -8,42 +8,32 @@
     const SESSION_KEY = "jack105wa:recaptcha:verified";
     const SESSION_TTL = 10 * 60 * 1000;
 
-    // Google permits hiding the floating badge when equivalent reCAPTCHA
-    // branding and links remain visible on the page.
+    // Hide the floating badge and place Google's required attribution
+    // directly above the website statistics in the existing sidebar.
     function installRecaptchaBranding() {
         if (document.getElementById("recaptcha-branding")) return;
 
-        const style = document.createElement("style");
-        style.textContent = `
-            .grecaptcha-badge {
-                visibility: hidden !important;
-                opacity: 0 !important;
-                pointer-events: none !important;
-            }
-            #recaptcha-branding {
-                position: fixed;
-                left: 10px;
-                bottom: 8px;
-                z-index: 1000;
-                padding: 5px 8px;
-                border-radius: 5px;
-                background: rgba(0, 0, 0, .68);
-                color: #fff;
-                font: 11px/1.4 Arial, sans-serif;
-            }
-            #recaptcha-branding a {
-                color: #fff;
-                text-decoration: underline;
-            }
-        `;
         const branding = document.createElement("div");
         branding.id = "recaptcha-branding";
+        branding.className = "recaptcha-branding";
         branding.innerHTML =
-            'This site is protected by reCAPTCHA. ' +
-            '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a> · ' +
+            '<span>This site is protected by reCAPTCHA.</span> ' +
+            '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy</a>' +
+            '<span aria-hidden="true"> · </span>' +
             '<a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer">Terms</a>';
-        document.head.appendChild(style);
-        document.body.appendChild(branding);
+
+        const stats = document.querySelector(
+            ".sidebar-stats, .admin-card[aria-label='Website statistics']"
+        );
+
+        if (stats && stats.parentNode) {
+            stats.parentNode.insertBefore(branding, stats);
+        } else {
+            // Pages without a statistics panel still display the required
+            // attribution rather than silently hiding Google's branding.
+            document.body.appendChild(branding);
+            branding.classList.add("recaptcha-branding-fallback");
+        }
     }
 
     function hasRecentVerification() {
