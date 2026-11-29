@@ -1,6 +1,0 @@
-/* Use the one remaining custom cursor across the entire website. */
-html,
-body,
-body * {
-    cursor: url("/assets/roblox-legacy-cursors-2006-2013-cursor.png") 0 0, auto !important;
-}
