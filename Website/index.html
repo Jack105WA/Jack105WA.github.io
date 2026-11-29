@@ -3,160 +3,44 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:url" content="https://jack105wa.github.io/">
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Jack105WA">
-    <meta property="og:description" content="jack105wa's personal site">
-    <meta property="og:image" content="https://jack105wa.github.io/assets/favicon.png">
-    <meta name="theme-color" content="#9900ff">
     <title>Jack105WA</title>
-
-    <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
-    <link rel="stylesheet" href="/assets/css/style.css">
-    <link rel="stylesheet" href="/assets/css/nav-buttons.css">
-    <link rel="stylesheet" href="/assets/css/cursors.css">
-
-
+    <head>
+  <title>My Site</title>
 </head>
-
+</head>
 <body>
-    <div id="everything" class="levelBG">
-        <script type="module" src="/assets/js/notification.js?v=6"></script>
+    <h1>Jack105WA</h1>
+    <a href="https://www.youtube.com/@Jack105WA" class="btn" target="_blank" rel="noopener noreferrer">My Youtube</a>
+    <a href="https://www.twitch.tv/jack105wa" class="btn" target="_blank" rel="noopener noreferrer">My Twitch</a>
 
-        <div class="site-layout">
-            <main class="page-content">
-            <section class="brownBox welcome-panel">
-
-                <header class="site-header">
-                    <a class="site-logo" href="/" aria-label="Jack105WA Home">
-                        <h1>Jack105WA</h1>
-                    </a>
-                </header>
-
-                <div class="inner-panel">
-                    <h3>My Socials</h3>
-                    <p>Some of my socials</p>
-
-                    <div class="featured-links">
-                        <a
-                            class="gdButton nav-button red-button"
-                            href="https://www.youtube.com/@Jack105WA"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <span>
-                                <img
-                                    src="/assets/emojis/gj_ytIcon_001.png"
-                                    class="emoji"
-                                    alt=""
-                                >
-                                YouTube
-                            </span>
-                        </a>
-
-                        <a
-                            class="gdButton nav-button purple-button"
-                            href="https://www.twitch.tv/jack105wa"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <span>
-                                <img
-                                    src="/assets/emojis/gj_twitchIcon_001.png"
-                                    class="emoji"
-                                    alt=""
-                                >
-                                Twitch
-                            </span>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="inner-panel">
-                    <h3>My Game</h3>
-
-                    <div class="game-container">
-                        <a
-                            class="game-video"
-                            href="https://www.youtube.com/watch?v=_fm1EsfbWGo"
-                            aria-label="Play Jack's Ragdoll Playground video"
-                            onclick="event.preventDefault(); playGameVideo(this);"
-                        >
-                            <img
-                                src="https://i.ytimg.com/vi/_fm1EsfbWGo/maxresdefault.jpg"
-                                alt="Jack's Ragdoll Playground video thumbnail"
-                                onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/_fm1EsfbWGo/hqdefault.jpg';"
-                            >
-
-                            <svg viewBox="0 0 68 68" aria-hidden="true">
-                                <path d="M20 12 L56 34 L20 56 Z" fill="#fff"/>
-                            </svg>
-                        </a>
-
-                        <a
-                            class="gdButton nav-button green-button game-play-button"
-                            href="https://www.roblox.com/games/137292955748302"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <span>Play</span>
-                        </a>
-                    </div>
-                </div>
-                <footer class="site-footer">
-                    <p>
-                        Jack105WA
-                        <span class="footer-divider">|</span>
-                        <a href="https://github.com/yoann256/GDBrowser-Maintained" target="_blank" rel="noopener noreferrer">GDBrowser-Assets</a>
-                        <span class="footer-divider">|</span>
-                        <a href="https://www.robtopgames.com/" target="_blank" rel="noopener noreferrer">RobtopGames</a>
-                    </p>
-                </footer>
-            </section>
-            </main>
-<aside class="site-sidebar" aria-label="Site navigation and statistics">
-            <section class="brownBox sidebar-panel">
-                <h2 class="sidebar-heading">Navigation</h2>
-                <nav class="sidebar-navigation" aria-label="Main navigation">
-                    <a class="gdButton nav-button blue-button" href="/"><span>Home</span></a>
-                    <a class="gdButton nav-button green-button" href="/blog"><span>Blog</span></a>
-                
-                    <a class="gdButton nav-button red-button" href="/projects"><span>Projects</span></a>
-                        <a class="gdButton nav-button purple-button" href="https://jack105wa.github.io/PixelPhyx"><span>PixelPhyx</span></a>
-                    <a class="gdButton nav-button orange-button" href="/updates"><span>Updates</span></a>
-
-                </nav>
-                <div class="sidebar-stats" aria-label="Website statistics">
-                    <h2 class="sidebar-heading">Website Stats</h2>
-                    <p>Hits: <strong id="nc-hits">...</strong></p>
-                    <p>Last updated: <strong id="nc-last_updated">...</strong></p>
-                </div>
-            </section>
-        </aside>
-        </div>
+    <div class="aboutcard">
+        <h2>About Me</h2>
+        <p>Im a hobbiest programmer learning to code and I like games</p>
     </div>
-
-    <script>
-        function playGameVideo(element) {
-            const wrapper = document.createElement("div");
-            wrapper.className = "game-video";
-
-            const iframe = document.createElement("iframe");
-            iframe.src =
-                "https://www.youtube-nocookie.com/embed/_fm1EsfbWGo?autoplay=1";
-            iframe.title = "Jack's Ragdoll Playground video";
-            iframe.allow =
-                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-            iframe.referrerPolicy = "strict-origin-when-cross-origin";
-            iframe.allowFullscreen = true;
-
-            wrapper.appendChild(iframe);
-            element.replaceWith(wrapper);
-        }
-    </script>
-
-    <script type="module" src="/assets/js/statget.js?v=3"></script>
-    <script defer src="/assets/js/context-menu.js?v=1"></script>
-    <script type="module" src="/assets/js/theme.js?v=1"></script>
 </body>
+  <style>
+    body {
+      background-color: rgb(43, 10, 75);
+    }
+    h1 {
+      color: rgb(255, 208, 0);
+    }
+    .aboutcard {
+      color: rgb(255, 208, 0);
+    }
+    .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: #fff346;
+    color: #000000 !important;
+    text-decoration: none !important;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    font-size: 16px;
+    }
+  .btn:hover {
+    background-color: #e8e52c;
+    }
+  </style>
 </html>
