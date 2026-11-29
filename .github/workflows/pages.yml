@@ -146,6 +146,9 @@ jobs:
                   }
               })
 
+          # Ensure the output directory exists before writing the file.
+          Path("Website/updates").mkdir(parents=True, exist_ok=True)
+
           Path(
               "Website/updates/changelog-fallback.json"
           ).write_text(
