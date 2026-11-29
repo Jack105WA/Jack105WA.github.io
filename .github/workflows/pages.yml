@@ -1,10 +1,9 @@
-name: Pages
+name: Deploy website to GitHub Pages
 
 on:
   push:
     branches:
       - main
-      - beta
   workflow_dispatch:
 
 permissions:
@@ -28,68 +27,9 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 100
 
-      - name: Checkout beta branch
-        uses: actions/checkout@v4
-        with:
-          ref: beta
-          path: beta-source
-          fetch-depth: 1
-
-      - name: Add beta website under /beta
-        run: |
-          test -d beta-source/Website
-          mkdir -p Website/beta
-          cp -a beta-source/Website/. Website/beta/
-          rm -rf beta-source
-
-          python3 <<'PY'
-          from pathlib import Path
-          import re
-
-          beta = Path("Website/beta")
-          text_extensions = {
-              ".html", ".htm", ".css", ".js", ".mjs", ".json",
-              ".xml", ".txt", ".svg", ".webmanifest"
-          }
-
-          for path in beta.rglob("*"):
-              if not path.is_file() or path.suffix.lower() not in text_extensions:
-                  continue
-
-              try:
-                  content = path.read_text(encoding="utf-8")
-              except UnicodeDecodeError:
-                  continue
-
-              content = re.sub(
-                  r'(["\'\x60])/(?!/|beta/)',
-                  r'\1/beta/',
-                  content
-              )
-
-              content = re.sub(
-                  r'url\(\s*/(?!/|beta/)',
-                  'url(/beta/',
-                  content,
-                  flags=re.IGNORECASE
-              )
-
-              if path.suffix.lower() in {".html", ".htm"}:
-                  content = re.sub(
-                      r'(<head(?:\s[^>]*)?>)',
-                      r'\1\n    <base href="/beta/">',
-                      content,
-                      count=1,
-                      flags=re.IGNORECASE
-                  )
-
-              path.write_text(content, encoding="utf-8")
-
-          PY
-
-      - name: Generate production commit metadata and changelog fallback
+      - name: Generate commit metadata and changelog fallback
         run: |
           python3 <<'PY'
           import json
@@ -146,29 +86,18 @@ jobs:
                   }
               })
 
-          # Ensure the output directory exists before writing the file.
           Path("Website/updates").mkdir(parents=True, exist_ok=True)
 
-          Path(
-              "Website/updates/changelog-fallback.json"
-          ).write_text(
+          Path("Website/updates/changelog-fallback.json").write_text(
               json.dumps(commits, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8"
           )
           PY
 
-      - name: Cache Python package downloads
-        uses: actions/cache@v5
-        with:
-          path: ~/.cache/pip
-          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
-          restore-keys: |
-            ${{ runner.os }}-pip-
-
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload complete website
+      - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
           path: Website
