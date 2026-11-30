@@ -20,14 +20,15 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
 
     steps:
-      - name: Checkout production site
+      - name: Checkout production website
         uses: actions/checkout@v4
         with:
           ref: main
           fetch-depth: 100
+          sparse-checkout: Website
 
       - name: Generate commit metadata and changelog fallback
         run: |
@@ -36,36 +37,32 @@ jobs:
           import subprocess
           from pathlib import Path
 
-          latest_date = subprocess.check_output(
-              ["git", "log", "-1", "--format=%cI"], text=True
-          ).strip()
-
-          latest_sha = subprocess.check_output(
-              ["git", "rev-parse", "HEAD"], text=True
-          ).strip()
-
-          Path("Website/last-updated.json").write_text(
-              json.dumps({
-                  "commitDate": latest_date,
-                  "commit": latest_sha
-              }, indent=2) + "\n",
-              encoding="utf-8"
-          )
-
           rows = subprocess.check_output(
-              ["git", "log", "-100", "--format=%H%x1f%aI%x1f%an%x1f%s"],
+              [
+                  "git", "log", "-100",
+                  "--format=%H%x1f%cI%x1f%aI%x1f%an%x1f%s"
+              ],
               text=True
           ).splitlines()
 
           commits = []
 
           for row in rows:
-              parts = row.split("\x1f", 3)
+              parts = row.split("\x1f", 4)
 
-              if len(parts) != 4:
+              if len(parts) != 5:
                   continue
 
-              sha, date, author, subject = parts
+              sha, commit_date, author_date, author, subject = parts
+
+              if not commits:
+                  Path("Website/last-updated.json").write_text(
+                      json.dumps({
+                          "commitDate": commit_date,
+                          "commit": sha
+                      }, indent=2) + "\n",
+                      encoding="utf-8"
+                  )
 
               commits.append({
                   "sha": sha,
@@ -76,19 +73,20 @@ jobs:
                   "commit": {
                       "author": {
                           "name": author,
-                          "date": date
+                          "date": author_date
                       },
                       "committer": {
                           "name": author,
-                          "date": date
+                          "date": commit_date
                       },
                       "message": subject
                   }
               })
 
-          Path("Website/updates").mkdir(parents=True, exist_ok=True)
+          updates_dir = Path("Website/updates")
+          updates_dir.mkdir(parents=True, exist_ok=True)
 
-          Path("Website/updates/changelog-fallback.json").write_text(
+          (updates_dir / "changelog-fallback.json").write_text(
               json.dumps(commits, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8"
           )
