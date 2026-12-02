@@ -11,7 +11,7 @@ body {
     .btn {
     display: inline-block;
     padding: 12px 24px;
-    background-color: #fff346;
+    background-color: rgb(255, 208, 0);
     color: #000000 !important;
     text-decoration: none !important;
     border-radius: 6px;
@@ -20,7 +20,7 @@ body {
     font-size: 16px;
     }
   .btn:hover {
-    background-color: #e8e52c;
+    background-color: #ffe058;
     }
     footer {
         color: white
