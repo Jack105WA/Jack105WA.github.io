@@ -53,11 +53,25 @@ body {
     height: auto;
     border-radius: 60px;
     }
-    .headerimg {
-        max-width: 100%;
-    height: auto;
-    border-radius: 0px;
-    }
         h1 {
       font-size: 3rem;
+    }
+    .footer-class {
+
+    position: fixed;
+
+    top: auto;
+
+    bottom: 0;
+
+    width: 100%;
+
+    display: inline-block;
+
+    }
+
+    iframe {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
     }
