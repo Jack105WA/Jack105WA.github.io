@@ -1,6 +1,7 @@
 body {
       background-color: rgb(43, 10, 75);
       font-family: 'Fredoka', sans-serif;
+      zoom: 125%;
     }
     h1 {
       color: rgb(255, 208, 0);
@@ -19,12 +20,15 @@ body {
     font-weight: bold;
     font-size: 16px;
     transition: background-color 0.3s ease;
+    margin: 2px;
+    border: 3px solid #000000;
     }
   .btn:hover {
-    background-color: #ffe058;
+    background-color: #ffe572;
     }
     footer {
         color: white
+    
     }
     a {
         color: white
