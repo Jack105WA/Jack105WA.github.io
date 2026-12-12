@@ -1,10 +1,25 @@
+@font-face {
+    font-family: "Fredoka";
+    src: url("../assets/fredoka.ttf") format("truetype");
+    font-weight: 300 700;
+    font-style: normal;
+    font-display: swap;
+}
+.fredoka-uniquifier {
+    font-family: "Fredoka", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-variation-settings: "wdth" 100;
+    }
 body {
       background-color: rgb(43, 10, 75);
       font-family: 'Fredoka', sans-serif;
+      font-weight: 400;
       zoom: 125%;
     }
     h1 {
       color: rgb(255, 208, 0);
+      font-weight: 700;
     }
     .aboutcard {
       color: rgb(255, 208, 0);
@@ -33,14 +48,6 @@ body {
     }
     a {
         color: white
-    }
-    .fredoka-uniquifier {
-    font-family: "Fredoka", sans-serif;
-    font-optical-sizing: auto;
-    font-weight: weight;
-    font-style: normal;
-    font-variation-settings:
-    "wdth" 100;
     }
     .container {
       max-width: 1000px; /* Limits how wide the page gets */
