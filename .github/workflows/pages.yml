@@ -1,9 +1,13 @@
-name: Deploy website to GitHub Pages
+
+name: Deploy Website to GitHub Pages
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'Website/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -13,94 +17,27 @@ permissions:
 
 concurrency:
   group: github-pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
-    runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout production website
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          ref: main
-          fetch-depth: 100
-          sparse-checkout: Website
 
-      - name: Generate commit metadata and changelog fallback
-        run: |
-          python3 <<'PY'
-          import json
-          import subprocess
-          from pathlib import Path
-
-          rows = subprocess.check_output(
-              [
-                  "git", "log", "-100",
-                  "--format=%H%x1f%cI%x1f%aI%x1f%an%x1f%s"
-              ],
-              text=True
-          ).splitlines()
-
-          commits = []
-
-          for row in rows:
-              parts = row.split("\x1f", 4)
-
-              if len(parts) != 5:
-                  continue
-
-              sha, commit_date, author_date, author, subject = parts
-
-              if not commits:
-                  Path("Website/last-updated.json").write_text(
-                      json.dumps({
-                          "commitDate": commit_date,
-                          "commit": sha
-                      }, indent=2) + "\n",
-                      encoding="utf-8"
-                  )
-
-              commits.append({
-                  "sha": sha,
-                  "html_url": (
-                      "https://github.com/Jack105WA/"
-                      f"Jack105WA.github.io/commit/{sha}"
-                  ),
-                  "commit": {
-                      "author": {
-                          "name": author,
-                          "date": author_date
-                      },
-                      "committer": {
-                          "name": author,
-                          "date": commit_date
-                      },
-                      "message": subject
-                  }
-              })
-
-          updates_dir = Path("Website/updates")
-          updates_dir.mkdir(parents=True, exist_ok=True)
-
-          (updates_dir / "changelog-fallback.json").write_text(
-              json.dumps(commits, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8"
-          )
-          PY
-
-      - name: Configure GitHub Pages
+      - name: Configure Pages
         uses: actions/configure-pages@v5
 
-      - name: Upload website
+      - name: Upload Website
         uses: actions/upload-pages-artifact@v3
         with:
           path: Website
 
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
