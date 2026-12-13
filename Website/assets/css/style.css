@@ -64,6 +64,9 @@ a {
     margin: 0 auto;
     padding: 20px;
     text-align: center;
+    display: flex;
+    align-items: center;
+    height: 50dvh;        
 }
 
 footer {
