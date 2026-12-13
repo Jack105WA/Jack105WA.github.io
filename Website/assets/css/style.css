@@ -12,7 +12,9 @@
     font-variation-settings: "wdth" 100;
     }
 body {
-      background-color: rgb(43, 10, 75);
+      background: linear-gradient(to top, #6400c2, #5a0075);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
       font-family: 'Fredoka', sans-serif;
       font-weight: 400;
       zoom: 125%;
@@ -75,3 +77,16 @@ body {
     height: auto;
     border-radius: 10px;
     }
+     .box {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    min-height: 350px;
+    border-radius: 10px;
+    background-color: rgb(71, 16, 126);
+    border: 2px solid rgb(255, 208, 0);
+    padding: 20px;
+    margin: 0 auto;
+    box-sizing: border-box;
+    color: white
+  }
