@@ -105,3 +105,12 @@ iframe {
     box-sizing: border-box;
     color: #ffffff;
 }
+.gifbanner {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0px;
+}
+  hr.dotted {
+    border: none;
+    border-top: 2px dashed #a600ff;
+  }
