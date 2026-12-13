@@ -9,6 +9,7 @@
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <meta name="theme-color" content="#4d0096">
     <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/cachebust.js" defer></script>
     <head>
 <body>
     <div class="container">
@@ -27,6 +28,11 @@
     <img class="gifbanner" src="assets/NASAlogo.gif" alt="smile"> <img class="gifbanner" src="assets/apollobtn.png" alt="smile"> <img class="gifbanner" src="assets/jack105wabtn.png" alt="jack105wa">
     </div> <!--  end of box -->
     </div>
+    <script>
+    const script = document.createElement("script");
+    script.src = `script.js?v=${Date.now()}`;
+    document.head.appendChild(script);
+</script>
 </body>
 <footer>Jack105WA | <a href="https://github.com/Jack105WA/Jack105WA.github.io" target="_blank" rel="noopener noreferrer">Site on Github</a></footer>
 </html>
