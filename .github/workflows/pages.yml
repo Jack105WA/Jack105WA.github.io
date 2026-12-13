@@ -1,15 +1,19 @@
-name: Deploy website to GitHub Pages
+name: Deploy Website to GitHub Pages
 
 on:
   push:
     branches:
       - main
+    paths:
+      - 'Website/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
+  deployments: write
 
 concurrency:
   group: github-pages
@@ -17,90 +21,62 @@ concurrency:
 
 jobs:
   deploy:
+    runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
-    runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout production website
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Deactivate stale Pages deployments
+        uses: actions/github-script@v8
         with:
-          ref: main
-          fetch-depth: 100
-          sparse-checkout: Website
+          script: |
+            const { owner, repo } = context.repo;
+            const deployments = await github.rest.repos.listDeployments({
+              owner,
+              repo,
+              environment: 'github-pages',
+              per_page: 100
+            });
 
-      - name: Generate commit metadata and changelog fallback
-        run: |
-          python3 <<'PY'
-          import json
-          import subprocess
-          from pathlib import Path
+            for (const deployment of deployments.data) {
+              const statuses = await github.rest.repos.listDeploymentStatuses({
+                owner,
+                repo,
+                deployment_id: deployment.id,
+                per_page: 1
+              });
 
-          rows = subprocess.check_output(
-              [
-                  "git", "log", "-100",
-                  "--format=%H%x1f%cI%x1f%aI%x1f%an%x1f%s"
-              ],
-              text=True
-          ).splitlines()
+              const latest = statuses.data[0];
 
-          commits = []
+              if (latest && (latest.state === 'in_progress' || latest.state === 'queued' || latest.state === 'pending')) {
+                core.warning(`Deactivating stale Pages deployment ${deployment.id} (${deployment.sha})`);
 
-          for row in rows:
-              parts = row.split("\x1f", 4)
+                await github.rest.repos.createDeploymentStatus({
+                  owner,
+                  repo,
+                  deployment_id: deployment.id,
+                  state: 'inactive',
+                  description: 'Superseded by the latest GitHub Pages workflow.'
+                });
+              }
+            }
 
-              if len(parts) != 5:
-                  continue
-
-              sha, commit_date, author_date, author, subject = parts
-
-              if not commits:
-                  Path("Website/last-updated.json").write_text(
-                      json.dumps({
-                          "commitDate": commit_date,
-                          "commit": sha
-                      }, indent=2) + "\n",
-                      encoding="utf-8"
-                  )
-
-              commits.append({
-                  "sha": sha,
-                  "html_url": (
-                      "https://github.com/Jack105WA/"
-                      f"Jack105WA.github.io/commit/{sha}"
-                  ),
-                  "commit": {
-                      "author": {
-                          "name": author,
-                          "date": author_date
-                      },
-                      "committer": {
-                          "name": author,
-                          "date": commit_date
-                      },
-                      "message": subject
-                  }
-              })
-
-          updates_dir = Path("Website/updates")
-          updates_dir.mkdir(parents=True, exist_ok=True)
-
-          (updates_dir / "changelog-fallback.json").write_text(
-              json.dumps(commits, ensure_ascii=False, indent=2) + "\n",
-              encoding="utf-8"
-          )
-          PY
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload website
-        uses: actions/upload-pages-artifact@v3
+      - name: Upload Website
+        uses: actions/upload-pages-artifact@v5
         with:
           path: Website
+          name: website-pages-${{ github.run_id }}-${{ github.run_attempt }}
 
-      - name: Deploy to GitHub Pages
+      - name: Deploy
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: website-pages-${{ github.run_id }}-${{ github.run_attempt }}
