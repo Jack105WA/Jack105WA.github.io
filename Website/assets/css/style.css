@@ -89,7 +89,6 @@ h1 {
 iframe {
     max-width: 100%;
     height: auto;
-    border-radius: 10px;
 }
 
 .box {
@@ -114,3 +113,23 @@ iframe {
     border: none;
     border-top: 2px dashed #a600ff;
   }
+
+.wigetbox {
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    background-color: #000000;
+    border: 2px solid #a600ff;
+    padding: 20px;
+    margin: 10px;
+    box-sizing: border-box;
+    color: #ffffff;
+    vertical-align: top;
+}
+
+.wiget {
+    max-width: 100%;
+    height: auto;
+    border-radius: 0;
+}
