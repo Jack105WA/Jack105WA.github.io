@@ -6,6 +6,10 @@
     font-display: swap;
 }
 
+--root {
+    accent: a600ff
+}
+
 .fredoka-uniquifier {
     font-family: "Fredoka", sans-serif;
     font-weight: 400;
